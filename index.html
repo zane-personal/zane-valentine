@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Special</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap');
+
+        body {
+            background-color: #fff5f5;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            z-index: 0;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        #noButton {
+            transition: all 0.2s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.5);
+            border-radius: 20px;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="relative z-10 text-center p-8 max-w-md w-full">
+
+        <!-- Step 1: The Question -->
+        <div id="question-section" class="glass-card p-10 shadow-2xl">
+            <div class="mb-6">
+                <!-- Cute Milk & Mocha Bear GIF -->
+                <img src="photo1.avif" alt="Cute Bears" class="mx-auto rounded-lg w-48 mb-4">
+                <h1 class="text-3xl font-bold text-pink-600 mb-2">Hello Baby! ❤️</h1>
+                <p class="text-gray-700 text-lg mb-8">Will you be my Valentine this year?</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="celebrate()" id="yesButton"
+                    class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transform active:scale-95 transition-all">
+                    Yes! 😍
+                </button>
+                <button onmouseover="moveButton()" onclick="moveButton()" id="noButton"
+                    class="bg-gray-300 text-gray-700 font-bold py-3 px-10 rounded-full shadow-lg">
+                    No 🥺
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: The Celebration (Hidden initially) -->
+        <div id="success-section" class="hidden glass-card p-10 shadow-2xl">
+            <h1 class="cursive text-5xl text-pink-600 mb-4 bounce">Yay! I Love You!</h1>
+            <!-- Love Celebration GIF -->
+            <img src="photo1.avif" alt="Happy Celebration" class="mx-auto rounded-lg w-64 mb-6 shadow-md">
+
+            <div class="text-left space-y-4 text-gray-700 italic">
+                <p>"You are the most beautiful gift in my life. I want to spend every moment with you. Happy Valentine's
+                    Day, my love!"</p>
+                <p class="text-right font-bold">- Yours Forever</p>
+            </div>
+
+            <!-- Aesthetic Photos Grid -->
+            <div class="mt-8 grid grid-cols-2 gap-3">
+                <div class="img-container shadow-sm border-2 border-pink-100">
+                    <img src="mine.jpeg" alt="Rose">
+                </div>
+                <div class="img-container shadow-sm border-2 border-pink-100">
+                    <img src="my.jpg" alt="Couple holding hands">
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="mt-8 text-pink-400 text-sm underline">Back to Start</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noButton');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            const yesBtn = document.getElementById('yesButton');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 2) + 'px';
+            yesBtn.style.padding = (parseFloat(window.getComputedStyle(yesBtn).paddingTop) + 2) + 'px ' +
+                (parseFloat(window.getComputedStyle(yesBtn).paddingLeft) + 5) + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('question-section').classList.add('hidden');
+            document.getElementById('success-section').classList.remove('hidden');
+
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💘', '💝', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+
+</html>
